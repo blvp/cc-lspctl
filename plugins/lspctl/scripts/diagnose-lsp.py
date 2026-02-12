@@ -14,7 +14,6 @@ Usage:
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 from collections import defaultdict
