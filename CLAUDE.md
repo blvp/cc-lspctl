@@ -6,7 +6,7 @@
 
 ### Completed
 - [x] Marketplace structure with manifest
-- [x] Server registry (10 LSP servers)
+- [x] Server registry (24 LSP servers)
 - [x] Lua config parser (Neovim-compatible)
 - [x] Marketplace generator (Python)
 - [x] Slash commands: sync, list, install, install-all
@@ -15,7 +15,8 @@
 - [x] Auto-installation of plugins
 
 ### To Do
-- [ ] Add more LSP servers to registry
+- [x] Add more LSP servers to registry (expanded to 24)
+- [x] `/lspctl:doctor` diagnostics command
 - [ ] Add SessionStart hook for missing binary warnings
 - [ ] Test with real LSP servers in Claude Code
 - [ ] Add support for importing Neovim config directly
