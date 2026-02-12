@@ -588,3 +588,161 @@ class TestMarketplaceDeregister:
 
         assert result_data["files_deleted"] is False
         assert result_data["plugins_removed"] == []
+
+
+class TestNewServers:
+    """Tests for newly added servers in the expanded registry."""
+
+    def test_generate_basedpyright(self, marketplace_generator, registry, temp_dir):
+        """Test generating marketplace with basedpyright server."""
+        config = {
+            "ensure_installed": ["basedpyright"],
+            "servers": {
+                "basedpyright": {
+                    "settings": {
+                        "basedpyright": {
+                            "analysis": {"typeCheckingMode": "standard"}
+                        }
+                    }
+                }
+            },
+        }
+
+        returncode, stdout, _ = run_generator(
+            marketplace_generator, config, registry, temp_dir
+        )
+
+        assert returncode == 0
+        result = json.loads(stdout)
+        assert "lsp-python-basedpyright" in result["generated"]
+        assert len(result["generated"]) == 1
+
+        # Check .lsp.json structure
+        lsp_json_path = (
+            temp_dir / "marketplace" / "plugins" / "lsp-python-basedpyright" / ".lsp.json"
+        )
+        with open(lsp_json_path) as f:
+            lsp_config = json.load(f)
+
+        assert "python" in lsp_config
+        python_config = lsp_config["python"]
+        assert python_config["command"] == "basedpyright-langserver"
+        assert python_config["args"] == ["--stdio"]
+        assert ".py" in python_config["extensionToLanguage"]
+        assert ".pyi" in python_config["extensionToLanguage"]
+        # Check user settings are applied
+        assert python_config["settings"]["basedpyright"]["analysis"]["typeCheckingMode"] == "standard"
+
+    def test_generate_ruby_lsp(self, marketplace_generator, registry, temp_dir):
+        """Test generating marketplace with ruby_lsp server."""
+        config = {"ensure_installed": ["ruby_lsp"], "servers": {}}
+
+        returncode, stdout, _ = run_generator(
+            marketplace_generator, config, registry, temp_dir
+        )
+
+        assert returncode == 0
+        result = json.loads(stdout)
+        assert "lsp-ruby" in result["generated"]
+
+        # Check .lsp.json structure
+        lsp_json_path = (
+            temp_dir / "marketplace" / "plugins" / "lsp-ruby" / ".lsp.json"
+        )
+        with open(lsp_json_path) as f:
+            lsp_config = json.load(f)
+
+        assert "ruby" in lsp_config
+        ruby_config = lsp_config["ruby"]
+        assert ruby_config["command"] == "ruby-lsp"
+        assert ".rb" in ruby_config["extensionToLanguage"]
+        assert ".rake" in ruby_config["extensionToLanguage"]
+        assert ".gemspec" in ruby_config["extensionToLanguage"]
+
+    def test_generate_multiple_new_servers(
+        self, marketplace_generator, registry, temp_dir
+    ):
+        """Test generating marketplace with a mix of old and new servers."""
+        config = {
+            "ensure_installed": ["pylsp", "basedpyright", "ruby_lsp", "zls", "ts_ls"],
+            "servers": {},
+        }
+
+        returncode, stdout, _ = run_generator(
+            marketplace_generator, config, registry, temp_dir
+        )
+
+        assert returncode == 0
+        result = json.loads(stdout)
+        assert len(result["generated"]) == 5
+
+        expected_plugins = [
+            "lsp-python-pylsp",
+            "lsp-python-basedpyright",
+            "lsp-ruby",
+            "lsp-zig",
+            "lsp-typescript",
+        ]
+        for plugin in expected_plugins:
+            assert plugin in result["generated"], f"Missing plugin: {plugin}"
+
+        # Verify each has a valid .lsp.json
+        marketplace_dir = temp_dir / "marketplace"
+        for plugin in expected_plugins:
+            lsp_json_path = marketplace_dir / "plugins" / plugin / ".lsp.json"
+            assert lsp_json_path.exists(), f"Missing .lsp.json for {plugin}"
+            with open(lsp_json_path) as f:
+                lsp_config = json.load(f)
+            # Each should have at least one language key with command
+            assert len(lsp_config) >= 1
+            for lang, cfg in lsp_config.items():
+                assert "command" in cfg
+                assert "extensionToLanguage" in cfg
+
+    def test_all_registry_servers_generate(
+        self, marketplace_generator, registry, temp_dir
+    ):
+        """Test that every server in the registry produces a valid plugin."""
+        all_servers = list(registry.keys())
+        config = {"ensure_installed": all_servers, "servers": {}}
+
+        returncode, stdout, _ = run_generator(
+            marketplace_generator, config, registry, temp_dir
+        )
+
+        assert returncode == 0
+        result = json.loads(stdout)
+
+        # All servers should be generated (no unknowns)
+        assert result["unknown_servers"] == []
+        assert len(result["generated"]) == len(all_servers)
+
+        # Verify each plugin has valid structure
+        marketplace_dir = temp_dir / "marketplace"
+        for server_name, entry in registry.items():
+            plugin_name = entry["pluginName"]
+            plugin_dir = marketplace_dir / "plugins" / plugin_name
+
+            # plugin.json exists and is valid
+            plugin_json_path = plugin_dir / ".claude-plugin" / "plugin.json"
+            assert plugin_json_path.exists(), f"Missing plugin.json for {server_name}"
+            with open(plugin_json_path) as f:
+                plugin_json = json.load(f)
+            assert plugin_json["name"] == plugin_name
+
+            # .lsp.json exists and is valid
+            lsp_json_path = plugin_dir / ".lsp.json"
+            assert lsp_json_path.exists(), f"Missing .lsp.json for {server_name}"
+            with open(lsp_json_path) as f:
+                lsp_config = json.load(f)
+
+            language = entry["language"]
+            assert language in lsp_config, f"Missing language key '{language}' for {server_name}"
+            assert lsp_config[language]["command"] == entry["command"]
+            assert lsp_config[language]["extensionToLanguage"] == entry["extensionToLanguage"]
+
+        # Verify marketplace.json references all plugins
+        marketplace_json_path = marketplace_dir / ".claude-plugin" / "marketplace.json"
+        with open(marketplace_json_path) as f:
+            marketplace = json.load(f)
+        assert len(marketplace["plugins"]) == len(all_servers)

@@ -87,10 +87,12 @@ cc-lspctl/
 │       │   ├── list.md          # List available/installed servers
 │       │   ├── install.md       # Install single server
 │       │   ├── install-all.md   # Install all configured servers
-│       │   └── uninstall.md     # Uninstall server(s)
+│       │   ├── uninstall.md     # Uninstall server(s)
+│       │   └── doctor.md        # Run diagnostics on LSP setup
 │       ├── scripts/
 │       │   ├── parse-lua-config.lua     # Parses Lua config, outputs JSON
 │       │   ├── generate-marketplace.py  # Generates marketplace structure
+│       │   ├── diagnose-lsp.py          # LSP diagnostics engine
 │       │   └── check-binaries.sh        # Checks which LSP binaries are installed
 │       ├── registry/
 │       │   └── servers.json     # Server definitions (lspconfig name → Claude Code format)
@@ -113,6 +115,7 @@ cc-lspctl/
 | `/lspctl:install-all` | Install all configured servers |
 | `/lspctl:uninstall <server>` | Uninstall server plugin and optionally binary |
 | `/lspctl:uninstall --all` | Remove all plugins and deregister marketplace |
+| `/lspctl:doctor` | Run diagnostics on LSP configuration |
 
 
 ## User Flow
@@ -190,13 +193,27 @@ Located at `plugins/lspctl/registry/servers.json`. Maps lspconfig names to Claud
 | lua_ls | Lua | lua-language-server | brew, npm |
 | pylsp | Python | pylsp | uv, pipx, pip |
 | pyright | Python | pyright-langserver | npm, pip |
+| basedpyright | Python | basedpyright-langserver | npm, pip |
 | ts_ls | TypeScript/JS | typescript-language-server | npm |
+| vtsls | TypeScript/JS | vtsls | npm |
 | rust_analyzer | Rust | rust-analyzer | rustup, brew |
 | gopls | Go | gopls | go |
 | clangd | C/C++ | clangd | brew, apt |
 | jsonls | JSON | vscode-json-language-server | npm |
 | yamlls | YAML | yaml-language-server | npm |
 | bashls | Bash | bash-language-server | npm |
+| ruby_lsp | Ruby | ruby-lsp | gem |
+| jdtls | Java | jdtls | brew |
+| kotlin_language_server | Kotlin | kotlin-language-server | brew |
+| omnisharp | C# | OmniSharp | brew, dotnet |
+| phpactor | PHP | phpactor | composer |
+| texlab | LaTeX | texlab | brew, cargo |
+| ocamllsp | OCaml | ocamllsp | opam |
+| html_ls | HTML | vscode-html-language-server | npm |
+| cssls | CSS | vscode-css-language-server | npm |
+| eslint | JavaScript | vscode-eslint-language-server | npm |
+| elixirls | Elixir | elixir-ls | brew |
+| zls | Zig | zls | brew |
 
 
 ## Generated Marketplace Structure
