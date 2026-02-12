@@ -2,10 +2,7 @@
 
 import json
 import subprocess
-import tempfile
 from pathlib import Path
-
-import pytest
 
 
 def run_generator(
