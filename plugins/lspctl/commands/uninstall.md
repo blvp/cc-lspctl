@@ -103,13 +103,27 @@ From the registry, these servers can be uninstalled:
 | lua_ls | lsp-lua | lua-language-server |
 | pylsp | lsp-python-pylsp | pylsp |
 | pyright | lsp-python-pyright | pyright-langserver |
+| basedpyright | lsp-python-basedpyright | basedpyright-langserver |
 | ts_ls | lsp-typescript | typescript-language-server |
+| vtsls | lsp-typescript-vtsls | vtsls |
 | rust_analyzer | lsp-rust | rust-analyzer |
 | gopls | lsp-go | gopls |
 | clangd | lsp-cpp | clangd |
 | jsonls | lsp-json | vscode-json-language-server |
 | yamlls | lsp-yaml | yaml-language-server |
 | bashls | lsp-bash | bash-language-server |
+| ruby_lsp | lsp-ruby | ruby-lsp |
+| jdtls | lsp-java | jdtls |
+| kotlin_language_server | lsp-kotlin | kotlin-language-server |
+| omnisharp | lsp-csharp | OmniSharp |
+| phpactor | lsp-php | phpactor |
+| texlab | lsp-latex | texlab |
+| ocamllsp | lsp-ocaml | ocamllsp |
+| html_ls | lsp-html | vscode-html-language-server |
+| cssls | lsp-css | vscode-css-language-server |
+| eslint | lsp-eslint | vscode-eslint-language-server |
+| elixirls | lsp-elixir | elixir-ls |
+| zls | lsp-zig | zls |
 
 ## Example Usage
 

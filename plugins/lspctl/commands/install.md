@@ -50,13 +50,27 @@ From the registry, these servers can be installed:
 | lua_ls | lua-language-server | brew, npm |
 | pylsp | pylsp | uv, pipx, pip |
 | pyright | pyright-langserver | npm, pip |
+| basedpyright | basedpyright-langserver | npm, pip |
 | ts_ls | typescript-language-server | npm |
+| vtsls | vtsls | npm |
 | rust_analyzer | rust-analyzer | rustup, brew |
 | gopls | gopls | go |
 | clangd | clangd | brew, apt |
 | jsonls | vscode-json-language-server | npm |
 | yamlls | yaml-language-server | npm |
 | bashls | bash-language-server | npm |
+| ruby_lsp | ruby-lsp | gem |
+| jdtls | jdtls | brew |
+| kotlin_language_server | kotlin-language-server | brew |
+| omnisharp | OmniSharp | brew, dotnet |
+| phpactor | phpactor | composer |
+| texlab | texlab | brew, cargo |
+| ocamllsp | ocamllsp | opam |
+| html_ls | vscode-html-language-server | npm |
+| cssls | vscode-css-language-server | npm |
+| eslint | vscode-eslint-language-server | npm |
+| elixirls | elixir-ls | brew |
+| zls | zls | brew |
 
 ## Example Usage
 

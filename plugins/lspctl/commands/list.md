@@ -42,10 +42,24 @@ The following servers are available in the registry:
 - **lua_ls** - Lua Language Server
 - **pylsp** - Python LSP Server (with ruff/isort support)
 - **pyright** - Pyright Python static type checker
+- **basedpyright** - Basedpyright (community Pyright fork)
 - **ts_ls** - TypeScript Language Server
+- **vtsls** - VTS Language Server (TypeScript/JavaScript)
 - **rust_analyzer** - Rust Analyzer
 - **gopls** - Go Language Server
 - **clangd** - C/C++ Language Server
 - **jsonls** - JSON Language Server
 - **yamlls** - YAML Language Server
 - **bashls** - Bash Language Server
+- **ruby_lsp** - Ruby LSP
+- **jdtls** - Eclipse JDT Language Server (Java)
+- **kotlin_language_server** - Kotlin Language Server
+- **omnisharp** - OmniSharp C# Language Server
+- **phpactor** - Phpactor PHP Language Server
+- **texlab** - Texlab LaTeX Language Server
+- **ocamllsp** - OCaml Language Server
+- **html_ls** - HTML Language Server
+- **cssls** - CSS Language Server
+- **eslint** - ESLint Language Server
+- **elixirls** - Elixir Language Server
+- **zls** - Zig Language Server

@@ -86,6 +86,18 @@ def unknown_servers_config(fixtures_dir) -> Path:
 
 
 @pytest.fixture
+def expanded_config(fixtures_dir) -> Path:
+    """Return path to expanded config with new servers."""
+    return fixtures_dir / "expanded-config.lua"
+
+
+@pytest.fixture
+def doctor_script(plugin_root) -> Path:
+    """Return path to the diagnose-lsp.py script."""
+    return plugin_root / "scripts" / "diagnose-lsp.py"
+
+
+@pytest.fixture
 def mock_claude_cli(mocker):
     """Mock Claude CLI commands."""
     mock = mocker.patch("subprocess.run")

@@ -155,5 +155,213 @@
     "installCommands": {
       "npm": "npm install -g bash-language-server"
     }
+  },
+  "basedpyright": {
+    "pluginName": "lsp-python-basedpyright",
+    "language": "python",
+    "description": "Basedpyright - Python type checker (community fork of Pyright)",
+    "command": "basedpyright-langserver",
+    "args": ["--stdio"],
+    "extensionToLanguage": {
+      ".py": "python",
+      ".pyi": "python"
+    },
+    "installCommands": {
+      "npm": "npm install -g basedpyright",
+      "pip": "pip install basedpyright"
+    }
+  },
+  "ruby_lsp": {
+    "pluginName": "lsp-ruby",
+    "language": "ruby",
+    "description": "Ruby LSP",
+    "command": "ruby-lsp",
+    "args": [],
+    "extensionToLanguage": {
+      ".rb": "ruby",
+      ".rake": "ruby",
+      ".gemspec": "ruby"
+    },
+    "installCommands": {
+      "gem": "gem install ruby-lsp"
+    }
+  },
+  "jdtls": {
+    "pluginName": "lsp-java",
+    "language": "java",
+    "description": "Eclipse JDT Language Server",
+    "command": "jdtls",
+    "args": [],
+    "extensionToLanguage": {
+      ".java": "java"
+    },
+    "installCommands": {
+      "brew": "brew install jdtls"
+    }
+  },
+  "kotlin_language_server": {
+    "pluginName": "lsp-kotlin",
+    "language": "kotlin",
+    "description": "Kotlin Language Server",
+    "command": "kotlin-language-server",
+    "args": [],
+    "extensionToLanguage": {
+      ".kt": "kotlin",
+      ".kts": "kotlin"
+    },
+    "installCommands": {
+      "brew": "brew install kotlin-language-server"
+    }
+  },
+  "omnisharp": {
+    "pluginName": "lsp-csharp",
+    "language": "csharp",
+    "description": "OmniSharp - C# Language Server",
+    "command": "OmniSharp",
+    "args": [],
+    "extensionToLanguage": {
+      ".cs": "csharp",
+      ".csx": "csharp"
+    },
+    "installCommands": {
+      "brew": "brew install omnisharp",
+      "dotnet": "dotnet tool install -g omnisharp"
+    }
+  },
+  "phpactor": {
+    "pluginName": "lsp-php",
+    "language": "php",
+    "description": "Phpactor - PHP Language Server",
+    "command": "phpactor",
+    "args": ["language-server"],
+    "extensionToLanguage": {
+      ".php": "php"
+    },
+    "installCommands": {
+      "composer": "composer global require phpactor/phpactor"
+    }
+  },
+  "vtsls": {
+    "pluginName": "lsp-typescript-vtsls",
+    "language": "typescript",
+    "description": "VTS Language Server (TypeScript/JavaScript)",
+    "command": "vtsls",
+    "args": ["--stdio"],
+    "extensionToLanguage": {
+      ".ts": "typescript",
+      ".tsx": "typescriptreact",
+      ".js": "javascript",
+      ".jsx": "javascriptreact",
+      ".mts": "typescript",
+      ".cts": "typescript",
+      ".mjs": "javascript",
+      ".cjs": "javascript"
+    },
+    "installCommands": {
+      "npm": "npm install -g @vtsls/language-server"
+    }
+  },
+  "texlab": {
+    "pluginName": "lsp-latex",
+    "language": "latex",
+    "description": "Texlab - LaTeX Language Server",
+    "command": "texlab",
+    "args": [],
+    "extensionToLanguage": {
+      ".tex": "latex",
+      ".bib": "bibtex",
+      ".cls": "latex",
+      ".sty": "latex"
+    },
+    "installCommands": {
+      "brew": "brew install texlab",
+      "cargo": "cargo install texlab"
+    }
+  },
+  "ocamllsp": {
+    "pluginName": "lsp-ocaml",
+    "language": "ocaml",
+    "description": "OCaml Language Server",
+    "command": "ocamllsp",
+    "args": [],
+    "extensionToLanguage": {
+      ".ml": "ocaml",
+      ".mli": "ocaml"
+    },
+    "installCommands": {
+      "opam": "opam install ocaml-lsp-server"
+    }
+  },
+  "html_ls": {
+    "pluginName": "lsp-html",
+    "language": "html",
+    "description": "HTML Language Server",
+    "command": "vscode-html-language-server",
+    "args": ["--stdio"],
+    "extensionToLanguage": {
+      ".html": "html",
+      ".htm": "html"
+    },
+    "installCommands": {
+      "npm": "npm install -g vscode-langservers-extracted"
+    }
+  },
+  "cssls": {
+    "pluginName": "lsp-css",
+    "language": "css",
+    "description": "CSS Language Server",
+    "command": "vscode-css-language-server",
+    "args": ["--stdio"],
+    "extensionToLanguage": {
+      ".css": "css",
+      ".scss": "scss",
+      ".less": "less"
+    },
+    "installCommands": {
+      "npm": "npm install -g vscode-langservers-extracted"
+    }
+  },
+  "eslint": {
+    "pluginName": "lsp-eslint",
+    "language": "javascript",
+    "description": "ESLint Language Server",
+    "command": "vscode-eslint-language-server",
+    "args": ["--stdio"],
+    "extensionToLanguage": {
+      ".js": "javascript",
+      ".jsx": "javascriptreact",
+      ".ts": "typescript",
+      ".tsx": "typescriptreact"
+    },
+    "installCommands": {
+      "npm": "npm install -g vscode-langservers-extracted"
+    }
+  },
+  "elixirls": {
+    "pluginName": "lsp-elixir",
+    "language": "elixir",
+    "description": "Elixir Language Server",
+    "command": "elixir-ls",
+    "args": [],
+    "extensionToLanguage": {
+      ".ex": "elixir",
+      ".exs": "elixir"
+    },
+    "installCommands": {
+      "brew": "brew install elixir-ls"
+    }
+  },
+  "zls": {
+    "pluginName": "lsp-zig",
+    "language": "zig",
+    "description": "Zig Language Server",
+    "command": "zls",
+    "args": [],
+    "extensionToLanguage": {
+      ".zig": "zig"
+    },
+    "installCommands": {
+      "brew": "brew install zls"
+    }
   }
 }

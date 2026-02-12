@@ -76,6 +76,7 @@ Or install all at once:
 | `/lspctl:install-all` | Install all configured servers |
 | `/lspctl:uninstall <server>` | Uninstall server plugin and optionally binary |
 | `/lspctl:uninstall --all` | Remove all plugins and deregister marketplace |
+| `/lspctl:doctor` | Run diagnostics to check LSP setup health |
 
 ## Configuration
 
@@ -115,13 +116,27 @@ return {
 | lua_ls | Lua | lua-language-server | brew, npm |
 | pylsp | Python | pylsp | uv, pipx, pip |
 | pyright | Python | pyright-langserver | npm, pip |
+| basedpyright | Python | basedpyright-langserver | npm, pip |
 | ts_ls | TypeScript/JS | typescript-language-server | npm |
+| vtsls | TypeScript/JS | vtsls | npm |
 | rust_analyzer | Rust | rust-analyzer | rustup, brew |
 | gopls | Go | gopls | go |
 | clangd | C/C++ | clangd | brew, apt |
 | jsonls | JSON | vscode-json-language-server | npm |
 | yamlls | YAML | yaml-language-server | npm |
 | bashls | Bash | bash-language-server | npm |
+| html_ls | HTML | vscode-html-language-server | npm |
+| cssls | CSS | vscode-css-language-server | npm |
+| eslint | JavaScript | vscode-eslint-language-server | npm |
+| ruby_lsp | Ruby | ruby-lsp | gem |
+| jdtls | Java | jdtls | brew |
+| kotlin_language_server | Kotlin | kotlin-language-server | brew |
+| omnisharp | C# | OmniSharp | brew, dotnet |
+| phpactor | PHP | phpactor | composer |
+| texlab | LaTeX | texlab | brew, cargo |
+| ocamllsp | OCaml | ocamllsp | opam |
+| elixirls | Elixir | elixir-ls | brew |
+| zls | Zig | zls | brew |
 
 ## Architecture
 

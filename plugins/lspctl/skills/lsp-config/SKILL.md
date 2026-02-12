@@ -83,6 +83,7 @@ Or install all:
 | `/lspctl:install-all` | Install all configured servers |
 | `/lspctl:uninstall <server>` | Uninstall server plugin |
 | `/lspctl:uninstall --all` | Remove all and deregister marketplace |
+| `/lspctl:doctor` | Run diagnostics on LSP configuration |
 
 ## Supported LSP Servers
 
@@ -91,13 +92,27 @@ Or install all:
 | lua_ls | Lua | lua-language-server |
 | pylsp | Python | pylsp |
 | pyright | Python | pyright-langserver |
+| basedpyright | Python | basedpyright-langserver |
 | ts_ls | TypeScript/JS | typescript-language-server |
+| vtsls | TypeScript/JS | vtsls |
 | rust_analyzer | Rust | rust-analyzer |
 | gopls | Go | gopls |
 | clangd | C/C++ | clangd |
 | jsonls | JSON | vscode-json-language-server |
 | yamlls | YAML | yaml-language-server |
 | bashls | Bash | bash-language-server |
+| ruby_lsp | Ruby | ruby-lsp |
+| jdtls | Java | jdtls |
+| kotlin_language_server | Kotlin | kotlin-language-server |
+| omnisharp | C# | OmniSharp |
+| phpactor | PHP | phpactor |
+| texlab | LaTeX | texlab |
+| ocamllsp | OCaml | ocamllsp |
+| html_ls | HTML | vscode-html-language-server |
+| cssls | CSS | vscode-css-language-server |
+| eslint | JavaScript | vscode-eslint-language-server |
+| elixirls | Elixir | elixir-ls |
+| zls | Zig | zls |
 
 ## Server Settings Reference
 
